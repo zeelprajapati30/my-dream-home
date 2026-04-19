@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Glass Pavilion | MY.HOME - The Residences</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #c6a27a;
+            --accent-dark: #a8855e;
+            --accent-light: #e8d9cd;
+            --dark: #1e1c1a;
+            --charcoal: #2b2927;
+            --grey-light: #faf8f5;
+            --grey-mid: #e8e4df;
+            --text-muted: #7a6f64;
+            --border-subtle: #ece5de;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition-smooth: all 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+            --shadow-soft: 0 20px 35px -12px rgba(0,0,0,0.08);
+            --shadow-elegant: 0 30px 50px -20px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #ffffff;
+            color: var(--dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--grey-light); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* ===== NAVBAR REFINED ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 26px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+            background: transparent;
+        }
+        nav.scrolled {
+            padding: 14px 5%;
+            background: rgba(255,255,245,0.98);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.02);
+        }
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition-smooth);
+        }
+        .nav-links { display: flex; list-style: none; gap: 48px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .nav-cta {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--dark);
+            border: 1px solid var(--dark);
+            padding: 10px 26px;
+            transition: 0.4s;
+            background: transparent;
+        }
+        .nav-cta:hover { background: var(--dark); color: white; border-color: var(--dark); }
+
+        /* ===== HERO GALLERY ===== */
+        .detail-hero { margin-top: 100px; padding: 0 5% 30px; }
+        .detail-container { max-width: 1440px; margin: 0 auto; }
+        
+        .gallery-master {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+        .main-img {
+            border-radius: 28px 4px 28px 4px;
+            overflow: hidden;
+            height: 520px;
+            box-shadow: var(--shadow-elegant);
+        }
+        .main-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .thumb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .thumb-img {
+            border-radius: 18px 2px 18px 2px;
+            overflow: hidden;
+            height: 242px;
+            cursor: pointer;
+            transition: all 0.35s;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+        }
+        .thumb-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .thumb-img:hover { opacity: 0.92; transform: scale(0.98); }
+        .thumb-img:hover img { transform: scale(1.03); }
+
+        /* Title Section */
+        .property-header { margin-bottom: 30px; }
+        .property-header h1 {
+            font-family: var(--font-serif);
+            font-size: 3.8rem;
+            font-weight: 450;
+            letter-spacing: -0.02em;
+            color: var(--charcoal);
+        }
+        .location-detail {
+            color: var(--accent);
+            margin: 12px 0 10px;
+            font-size: 0.8rem;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        .price-detail {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: var(--dark);
+            border-left: 3px solid var(--accent);
+            padding-left: 24px;
+            margin: 18px 0;
+            letter-spacing: -0.2px;
+        }
+        .detail-specs {
+            display: flex;
+            gap: 45px;
+            flex-wrap: wrap;
+            background: var(--grey-light);
+            padding: 28px 36px;
+            border-radius: 42px;
+            margin: 35px 0;
+            border: 1px solid var(--border-subtle);
+        }
+        .spec-unit { text-align: center; min-width: 80px; }
+        .spec-unit i { font-size: 1.6rem; color: var(--accent); margin-bottom: 8px; display: block; }
+        .spec-unit span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; color: var(--text-muted); }
+
+        /* Two Column Layout */
+        .grid-detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: 50px;
+            margin: 50px 0;
+        }
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 450;
+            margin: 40px 0 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 10px;
+            color: var(--charcoal);
+        }
+        .section-title:first-of-type { margin-top: 0; }
+        
+        .amenities-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 20px 0 15px;
+        }
+        .amenities-list li {
+            list-style: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #3e3a36;
+            font-weight: 400;
+        }
+        .amenities-list li i { color: var(--accent); width: 24px; font-size: 0.9rem; }
+        .description-text {
+            color: #5a524a;
+            line-height: 1.75;
+            margin: 25px 0 10px;
+            font-size: 0.98rem;
+        }
+
+        /* ENQUIRY CARD (Luxury) */
+        .enquiry-card {
+            background: #ffffff;
+            padding: 36px 30px;
+            border-radius: 36px 8px 36px 8px;
+            position: sticky;
+            top: 110px;
+            box-shadow: 0 28px 40px -18px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s;
+        }
+        .enquiry-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 450;
+            margin-bottom: 24px;
+            letter-spacing: -0.2px;
+        }
+        .enquiry-card input, .enquiry-card select, .enquiry-card textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 12px 0;
+            border: 1px solid #e2dbd3;
+            font-family: var(--font-sans);
+            background: white;
+            border-radius: 16px;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .enquiry-card input:focus, .enquiry-card select:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(198,162,122,0.1);
+        }
+        .btn-primary {
+            background: var(--dark);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.35s;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        .btn-primary:hover { background: var(--accent); letter-spacing: 2.5px; }
+        .contact-icons { margin-top: 25px; border-top: 1px solid var(--border-subtle); padding-top: 22px; }
+        .contact-icons p { margin: 10px 0; font-size: 0.85rem; display: flex; align-items: center; gap: 12px; }
+
+        /* EMI Calculator Refined */
+        .emi-calc {
+            margin-top: 45px;
+            background: var(--grey-light);
+            padding: 28px;
+            border-radius: 28px;
+            border: 1px solid var(--border-subtle);
+        }
+        .emi-calc h4 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 18px; }
+        .emi-calc label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; margin-top: 12px; display: block; }
+        .emi-calc input {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 10px;
+            border: 1px solid #e0d6ce;
+            border-radius: 14px;
+            background: white;
+        }
+        .emi-result { margin: 18px 0 5px; font-weight: 600; font-size: 1rem; }
+        .emi-result span { color: var(--accent); font-size: 1.8rem; font-weight: 500; }
+
+        /* VISION BANNER (Mature) */
+        .vision-banner {
+            margin: 40px 5% 50px;
+            background: #f4efe9;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 48px 12px 48px 12px;
+            gap: 45px;
+            padding: 60px 55px;
+            box-shadow: var(--shadow-soft);
+        }
+        .vision-text { flex: 1.2; }
+        .vision-label { font-size: 0.65rem; letter-spacing: 5px; color: var(--accent); text-transform: uppercase; font-weight: 500; }
+        .vision-text h3 { font-family: var(--font-serif); font-size: 2.4rem; font-weight: 420; margin: 16px 0 18px; line-height: 1.2; }
+        .vision-text p { color: #5e554b; max-width: 480px; font-weight: 350; }
+        .vision-img { flex: 0.9; border-radius: 36px 6px 36px 6px; overflow: hidden; box-shadow: 0 18px 28px -12px rgba(0,0,0,0.12); }
+        .vision-img img { width: 100%; height: 270px; object-fit: cover; display: block; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #dad3cc;
+            padding: 75px 5% 40px;
+            margin-top: 60px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 55px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #302b26;
+        }
+        .footer-logo { font-family: var(--font-serif); font-size: 2rem; margin-bottom: 18px; display: inline-block; color: #f0e7df; }
+        .footer-col h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 24px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; font-size: 0.8rem; opacity: 0.65; transition: 0.2s; cursor: default; }
+        .footer-col li:hover { opacity: 1; color: var(--accent); }
+        .copy { text-align: center; padding-top: 45px; font-size: 0.7rem; opacity: 0.45; letter-spacing: 1.5px; }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #25D366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: all 0.25s;
+        }
+        .whatsapp-float:hover { transform: scale(1.06); background: #128C7E; }
+
+        @media (max-width: 950px) {
+            .gallery-master { grid-template-columns: 1fr; }
+            .grid-detail-layout { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .main-img { height: 380px; }
+            .vision-banner { flex-direction: column; padding: 40px 30px; text-align: center; }
+            .vision-text p { margin: 0 auto; }
+            .property-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <a href="#" class="logo">MY.HOME</a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="properties.html">The Residences</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">INQUIRE</a>
+</nav>
+
+<!-- MAIN DETAIL SECTION -->
+<section class="detail-hero">
+    <div class="detail-container">
+        <!-- GALLERY -->
+        <div class="gallery-master">
+            <div class="main-img">
+                <img id="mainDisplayImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200" alt="The Glass Pavilion">
+            </div>
+            <div class="thumb-grid">
+                <div class="thumb-img" onclick="changeMainImage('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200')"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="view1"></div>
+                <div class="thumb-img" onclick="changeMainImage('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200')"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500" alt="view2"></div>
+                <div class="thumb-img" onclick="changeMainImage('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200')"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500" alt="view3"></div>
+                <div class="thumb-img" onclick="changeMainImage('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200')"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=500" alt="view4"></div>
+            </div>
+        </div>
+
+        <div class="property-header reveal">
+            <h1>The Glass Pavilion</h1>
+            <div class="location-detail"><i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i> Prahlad Nagar, Ahmedabad — The Golden Corridor</div>
+            <div class="price-detail">₹1.20 Crore*</div>
+        </div>
+
+        <div class="detail-specs reveal">
+            <div class="spec-unit"><i class="fas fa-bed"></i><span>3 Bedrooms</span></div>
+            <div class="spec-unit"><i class="fas fa-bath"></i><span>3 Bathrooms</span></div>
+            <div class="spec-unit"><i class="fas fa-vector-square"></i><span>1800 sq.ft</span></div>
+            <div class="spec-unit"><i class="fas fa-car"></i><span>2 Reserved</span></div>
+            <div class="spec-unit"><i class="fas fa-key"></i><span>Ready possession</span></div>
+        </div>
+
+        <div class="grid-detail-layout">
+            <div>
+                <div class="section-title">Key features</div>
+                <ul class="amenities-list">
+                    <li><i class="fas fa-check-circle"></i> Vastu & East Facing</li>
+                    <li><i class="fas fa-check-circle"></i> Fully Furnished (Designer)</li>
+                    <li><i class="fas fa-check-circle"></i> Italian Marble Flooring</li>
+                    <li><i class="fas fa-check-circle"></i> Automated Home System</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 Power Backup</li>
+                    <li><i class="fas fa-check-circle"></i> Centralized HVAC</li>
+                </ul>
+
+                <div class="section-title">Amenities & Lifestyle</div>
+                <ul class="amenities-list">
+                    <li><i class="fas fa-swimmer"></i> 25m Infinity Pool</li>
+                    <li><i class="fas fa-dumbbell"></i> Private Fitness Studio</li>
+                    <li><i class="fas fa-tree"></i> Zen Gardens</li>
+                    <li><i class="fas fa-child"></i> Kids Atelier</li>
+                    <li><i class="fas fa-shield-alt"></i> 24/7 Concierge & Security</li>
+                    <li><i class="fas fa-champagne-glasses"></i> Sky Lounge</li>
+                </ul>
+
+                <div class="section-title">The narrative</div>
+                <p class="description-text">The Glass Pavilion stands as an architectural milestone in Ahmedabad's skyline. Floor-to-ceiling glass walls dissolve boundaries between interior luxury and the vibrant cityscape. Each of the three expansive bedrooms features en-suite baths and curated millwork. The living area extends onto a private balcony overlooking the western greens. Crafted for the discerning, this residence offers a seamless blend of privacy, technology, and artisanal craftsmanship — an address that speaks of quiet distinction.</p>
+                
+                <!-- EMI CALCULATOR refined -->
+                <div class="emi-calc">
+                    <h4>⟡ Financial clarity</h4>
+                    <label>Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" value="9600000">
+                    <label>Interest Rate (% p.a.)</label>
+                    <input type="number" id="interestRate" value="8.45">
+                    <label>Tenure (Years)</label>
+                    <input type="number" id="tenure" value="20">
+                    <div class="emi-result">Estimated EMI: <span id="emiResult">0</span> ₹ / month</div>
+                    <button class="btn-primary" onclick="calculateEMI()" style="margin-top: 8px;">Recalculate</button>
+                </div>
+            </div>
+
+            <!-- ENQUIRY SIDEBAR (Mature) -->
+            <div>
+                <div class="enquiry-card">
+                    <h3>Request a private viewing</h3>
+                    <form id="enquiryForm">
+                        <input type="text" placeholder="Full name" required>
+                        <input type="email" placeholder="Email address" required>
+                        <input type="tel" placeholder="Phone number" required>
+                        <select>
+                            <option>Select a time preference</option>
+                            <option>Morning (10am – 1pm)</option>
+                            <option>Afternoon (2pm – 5pm)</option>
+                            <option>Evening (6pm – 8pm)</option>
+                        </select>
+                        <textarea placeholder="Additional notes or questions" rows="2"></textarea>
+                        <button type="submit" class="btn-primary">Schedule exclusive tour</button>
+                    </form>
+                    <div class="contact-icons">
+                        <p><i class="fas fa-phone-alt" style="color: var(--accent);"></i> +91 98765 43210</p>
+                        <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> +91 98765 43210 (Concierge)</p>
+                        <p><i class="far fa-envelope"></i> residences@myhome.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MATURE VISION BANNER (elevated) -->
+<div class="vision-banner reveal">
+    <div class="vision-text">
+        <div class="vision-label">The MY.HOME standard</div>
+        <h3>Beyond the blueprint — a residence that reflects you</h3>
+        <p>From curated materials to white-glove service, every element of The Residences is crafted for those who seek the extraordinary. Experience a home that evolves with you.</p>
+    </div>
+    <div class="vision-img">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800" alt="Luxury interior detail">
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col">
+            <span class="footer-logo">MY.HOME</span>
+            <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 8px;">The Residences — curating legacy addresses in Gujarat.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Collections</h4>
+            <ul><li>The Penthouse Series</li><li>Garden Villas</li><li>Sky Estates</li></ul>
+        </div>
+        <div class="footer-col">
+            <h4>Curatorial</h4>
+            <ul><li>Architecture</li><li>Interior Harmony</li><li>Concierge</li></ul>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <ul><li>Private Viewing</li><li>Journal</li><li>Instagram</li></ul>
+        </div>
+    </div>
+    <div class="copy">© 2026 MY.HOME REAL ESTATE — THE RESIDENCES, A LEGACY IN THE MAKING.</div>
+</footer>
+
+<a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    });
+
+    function changeMainImage(src) {
+        document.getElementById('mainDisplayImg').src = src;
+    }
+
+    function calculateEMI() {
+        let loan = parseFloat(document.getElementById('loanAmount').value);
+        let rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+        let tenureMonths = parseFloat(document.getElementById('tenure').value) * 12;
+        if (isNaN(loan) || isNaN(rate) || isNaN(tenureMonths) || tenureMonths === 0 || rate === 0) {
+            document.getElementById('emiResult').innerText = loan ? (loan / tenureMonths).toFixed(2) : '0';
+            return;
+        }
+        let emi = (loan * rate * Math.pow(1 + rate, tenureMonths)) / (Math.pow(1 + rate, tenureMonths) - 1);
+        document.getElementById('emiResult').innerText = emi.toFixed(2);
+    }
+
+    document.getElementById('enquiryForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you. A residence manager will connect with you within 2 hours to arrange your private viewing.');
+        this.reset();
+    });
+
+    window.onload = function() {
+        calculateEMI();
+        ScrollReveal({ reset: false, distance: '45px', duration: 1000, easing: 'cubic-bezier(0.2, 0.9, 0.4, 1.1)', interval: 60 });
+        ScrollReveal().reveal('.reveal', { origin: 'bottom', opacity: 0 });
+        ScrollReveal().reveal('.detail-specs', { origin: 'bottom', delay: 80 });
+        ScrollReveal().reveal('.enquiry-card', { origin: 'right', distance: '40px' });
+        ScrollReveal().reveal('.vision-banner', { origin: 'left', distance: '50px' });
+    };
+</script>
+<!-- Add this HTML before closing body tag -->
+<div id="inquireModal" class="inquire-modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+        <button class="modal-close">&times;</button>
+        <div class="modal-header">
+            <span class="modal-subtitle">INQUIRE NOW</span>
+            <h3>Request exclusive access</h3>
+            <p>Fill the form below and our residence concierge will reach out within 2 hours.</p>
+        </div>
+        <form id="modalInquireForm">
+            <input type="text" placeholder="Full name *" required>
+            <input type="email" placeholder="Email address *" required>
+            <input type="tel" placeholder="Phone number *" required>
+            <select>
+                <option>I'm interested in a residence</option>
+                <option>Schedule a private tour</option>
+                <option>Investment consultation</option>
+                <option>General inquiry</option>
+            </select>
+            <textarea placeholder="Your message..." rows="3"></textarea>
+            <button type="submit" class="modal-submit">Submit inquiry</button>
+        </form>
+        <div class="modal-footer">
+            <p>Or call us directly: <strong>+91 98765 43210</strong></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .inquire-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+    }
+    .modal-container {
+        position: relative;
+        background: white;
+        max-width: 520px;
+        width: 90%;
+        border-radius: 32px 8px 32px 8px;
+        padding: 40px 35px;
+        z-index: 2001;
+        animation: modalFadeIn 0.3s ease;
+    }
+    @keyframes modalFadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-muted);
+    }
+    .modal-close:hover { color: var(--accent); }
+    .modal-subtitle {
+        font-size: 0.65rem;
+        letter-spacing: 5px;
+        color: var(--accent);
+        text-transform: uppercase;
+    }
+    .modal-header h3 {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 450;
+        margin: 10px 0 12px;
+    }
+    .modal-header p {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 25px;
+    }
+    .modal-container input, .modal-container select, .modal-container textarea {
+        width: 100%;
+        padding: 14px 16px;
+        margin: 10px 0;
+        border: 1px solid #e2dbd3;
+        border-radius: 16px;
+        font-family: var(--font-sans);
+    }
+    .modal-submit {
+        width: 100%;
+        background: var(--dark);
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 40px;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .modal-submit:hover { background: var(--accent); }
+    .modal-footer {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.8rem;
+    }
+</style>
+
+<script>
+    // Modal functionality
+    const modal = document.getElementById('inquireModal');
+    const inquireBtn = document.querySelector('.nav-cta');
+    const closeBtn = document.querySelector('.modal-close');
+    
+    if (inquireBtn) {
+        inquireBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (modal) modal.style.display = 'flex';
+        });
+    }
+    
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+            if (modal) modal.style.display = 'none';
+        });
+    }
+    
+    // Close modal when clicking overlay
+    document.querySelector('.modal-overlay')?.addEventListener('click', function() {
+        if (modal) modal.style.display = 'none';
+    });
+    
+    // Handle form submission
+    document.getElementById('modalInquireForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you! Our concierge will contact you within 2 hours.');
+        if (modal) modal.style.display = 'none';
+        this.reset();
+    });
+</script>
+</body>
+</html>
